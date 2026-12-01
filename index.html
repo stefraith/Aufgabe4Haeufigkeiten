@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfekarte</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <h1>Hilfekarte</h1>
+
+  <section class="card task">
+    <div class="label">Deine Aufgabe</div>
+    <p style="margin:0">Stefan legt besonderen Wert auf die Verbindungsstabilität und die Akku-Laufzeit. Er betrachtet deshalb die schlechten Rezensionen mit den Schlagworten „Verbindungsabbrüche <i class="v">V</i>“ und „Akku schwach <i class="v">S</i>“ besonders. Ihn interessiert, wie viele Personen <b>mindestens ein</b> negatives Merkmal erwähnten. Gib hierzu die absolute und die relative Häufigkeit an.</p>
+  </section>
+
+  <!-- Schritt 1 -->
+  <section class="card">
+    <h2><span class="num">1</span>Was ist mit „mindestens ein Merkmal“ gemeint?</h2>
+    <p>Ihn interessieren die Bewertungen, welche Verbindungsabbrüche (<i class="v">V</i>) erwähnen, einen schwachen Akku (<i class="v">S</i>) erwähnen oder beides erwähnen. Welches Ereignis passt dazu?</p>
+    <div class="row" id="q1">
+      <button data-a="schnitt"><i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="geschnitten"><path d="M2 14V8a5 5 0 0 1 10 0v6"/></svg> <i class="v">S</i></button>
+      <button data-a="vereinigung"><i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i></button>
+      <button data-a="nurV">nur <i class="v">V</i></button>
+    </div>
+    <div class="feedback" id="q1fb"></div>
+  </section>
+
+  <!-- Schritt 2 -->
+  <section class="card">
+    <h2><span class="num">2</span>Schau dir das Mengendiagramm an</h2>
+    <div class="row" style="margin-bottom:10px">
+      <span class="small muted">Modell:</span>
+      <button class="on" data-model="studio">Studio 700 (n = 180)</button>
+      <button data-model="buds">Pulse Buds (n = 270)</button>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <span class="small muted">Markieren:</span>
+      <button data-hl="V"><i class="v">V</i></button>
+      <button data-hl="S"><i class="v">S</i></button>
+      <button data-hl="VnS"><i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="geschnitten"><path d="M2 14V8a5 5 0 0 1 10 0v6"/></svg> <i class="v">S</i></button>
+      <button data-hl="VuS" class="on"><i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i></button>
+    </div>
+    <div class="venn-wrap">
+      <svg viewBox="0 0 700 360" role="img" aria-label="Mengendiagramm mit den Ereignissen V und S">
+        <defs>
+          <clipPath id="clipV"><circle cx="275" cy="200" r="130"/></clipPath>
+          <clipPath id="clipS"><circle cx="425" cy="200" r="130"/></clipPath>
+          <mask id="notS"><rect width="700" height="360" fill="#fff"/><circle cx="425" cy="200" r="130" fill="#000"/></mask>
+          <mask id="notV"><rect width="700" height="360" fill="#fff"/><circle cx="275" cy="200" r="130" fill="#000"/></mask>
+        </defs>
+        <rect x="6" y="6" width="688" height="348" rx="14" fill="#fff" stroke="#1F5F7A" stroke-width="2.5"/>
+        <text x="22" y="34" font-size="17" fill="#1F5F7A"><tspan font-style="italic">Ω</tspan>: <tspan id="omegaTxt">alle 180 Rezensionen</tspan></text>
+        <!-- Regionen -->
+        <circle id="rOnlyV" class="region" cx="275" cy="200" r="130" fill="#1F5F7A" fill-opacity="0.1" mask="url(#notS)"/>
+        <circle id="rOnlyS" class="region" cx="425" cy="200" r="130" fill="#D97706" fill-opacity="0.1" mask="url(#notV)"/>
+        <circle id="rBoth" class="region" cx="425" cy="200" r="130" fill="#7A4A6B" fill-opacity="0.1" clip-path="url(#clipV)"/>
+        <circle cx="275" cy="200" r="130" fill="none" stroke="#1F5F7A" stroke-width="3"/>
+        <circle cx="425" cy="200" r="130" fill="none" stroke="#D97706" stroke-width="3"/>
+        <text x="215" y="58" font-size="17" font-weight="bold" fill="#1F5F7A" text-anchor="middle">V: Verbindungsabbrüche</text>
+        <text x="490" y="58" font-size="17" font-weight="bold" fill="#B45309" text-anchor="middle">S: Akku schwach</text>
+        <text id="tOnlyV" x="215" y="208" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle"></text>
+        <text id="tBoth" x="350" y="208" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle"></text>
+        <text id="tOnlyS" x="485" y="208" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle"></text>
+        <text x="215" y="236" font-size="13" fill="#6B7280" text-anchor="middle">nur V</text>
+        <text x="350" y="236" font-size="13" fill="#6B7280" text-anchor="middle">beides</text>
+        <text x="485" y="236" font-size="13" fill="#6B7280" text-anchor="middle">nur S</text>
+      </svg>
+      <div id="hlText" class="explain"></div>
+    </div>
+    <details>
+      <summary>Hilfe: Wie kommen die Zahlen im Diagramm zustande?</summary>
+      <div>
+        <p>In der Mitte stehen die Bewertungen, die <b>beides</b> nennen. Wenn du von allen <i class="v">V</i>-Rezensionen die Rezensionen mit beidem abziehst, bleiben die Rezensionen mit <b>nur</b> <i class="v">V</i> übrig. Bei <i class="v">S</i> genauso.</p>
+        <p id="regionCalc" class="small"></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Schritt 3 -->
+  <section class="card">
+    <h2><span class="num">3</span>Fülle die Tabelle aus</h2>
+    <p class="small muted">Runde auf zwei Nachkommastellen.</p>
+    <div class="formula"><i class="v">H</i><sub>n</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) = <i class="v">H</i><sub>n</sub>(<i class="v">V</i>) + <i class="v">H</i><sub>n</sub>(<i class="v">S</i>) − <i class="v">H</i><sub>n</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="geschnitten"><path d="M2 14V8a5 5 0 0 1 10 0v6"/></svg> <i class="v">S</i>)</div>
+    <table>
+      <thead><tr><th>Studio 700 (n = 180)</th><th>Pulse Buds (n = 270)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="given"><i class="v">H</i><sub>180</sub>(<i class="v">V</i>) = 27</td>
+          <td class="given"><i class="v">H</i><sub>270</sub>(<i class="v">V</i>) = 81</td>
+        </tr>
+        <tr>
+          <td class="given"><i class="v">H</i><sub>180</sub>(<i class="v">S</i>) = 18</td>
+          <td><div class="cellrow"><span><i class="v">H</i><sub>270</sub>(<i class="v">S</i>) =</span><input type="text" data-ans="54" data-kind="abs" aria-label="H 270 von S"><span class="mark"></span></div></td>
+        </tr>
+        <tr>
+          <td><div class="cellrow"><span><i class="v">H</i><sub>180</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="geschnitten"><path d="M2 14V8a5 5 0 0 1 10 0v6"/></svg> <i class="v">S</i>) =</span><input type="text" data-ans="10" data-kind="abs" aria-label="H 180 von V geschnitten S"><span class="mark"></span></div></td>
+          <td class="given"><i class="v">H</i><sub>270</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="geschnitten"><path d="M2 14V8a5 5 0 0 1 10 0v6"/></svg> <i class="v">S</i>) = 14</td>
+        </tr>
+        <tr>
+          <td><div class="cellrow"><span><i class="v">H</i><sub>180</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) =</span><input type="text" data-ans="35" data-kind="abs" aria-label="H 180 von V vereinigt S"><span class="mark"></span></div></td>
+          <td><div class="cellrow"><span><i class="v">H</i><sub>270</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) =</span><input type="text" data-ans="121" data-kind="abs" aria-label="H 270 von V vereinigt S"><span class="mark"></span></div></td>
+        </tr>
+        <tr>
+          <td><div class="cellrow"><span><i class="v">h</i><sub>180</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) =</span><input type="text" data-ans="0.1944" data-kind="rel" aria-label="h 180 von V vereinigt S"><span class="mark"></span></div></td>
+          <td><div class="cellrow"><span><i class="v">h</i><sub>270</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) =</span><input type="text" data-ans="0.4481" data-kind="rel" aria-label="h 270 von V vereinigt S"><span class="mark"></span></div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="check">Antworten prüfen</button>
+      <button id="showSol" disabled>Lösungsweg anzeigen</button>
+    </div>
+    <div class="feedback" id="tableFb"></div>
+    <div id="solution" style="display:none" class="card">
+      <div class="label">Lösungsweg</div>
+      <p><b>Studio 700:</b> <i class="v">H</i><sub>180</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) = 27 + 18 − 10 = 35 &nbsp;und&nbsp; <i class="v">h</i><sub>180</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) = 35 : 180 ≈ 0,19 = 19 %</p>
+      <p style="margin:0"><b>Pulse Buds:</b> <i class="v">H</i><sub>270</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) = 81 + 54 − 14 = 121 &nbsp;und&nbsp; <i class="v">h</i><sub>270</sub>(<i class="v">V</i> <svg class="op" viewBox="0 0 14 16" aria-label="vereinigt"><path d="M2 2v6a5 5 0 0 0 10 0V2"/></svg> <i class="v">S</i>) = 121 : 270 ≈ 0,45 = 45 %</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
